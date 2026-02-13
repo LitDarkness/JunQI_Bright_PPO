@@ -30,7 +30,7 @@ class JunqiWrapper:
         self.encoder = None  # Will be set separately
         
         # Hard constraint parameters
-        self.max_no_capture_turns = 50   # Force draw after N turns without capture
+        self.max_no_capture_turns = 35   # Force draw after N turns without capture
         self.max_turns = 200             # Maximum turns before forced draw
         
         # Virtual mode flag (to protect counters during MCTS search)
@@ -184,6 +184,12 @@ class JunqiWrapper:
         Returns:
             1 for RED, -1 for BLACK, 0 for draw or not finished
         """
+        # Check natural game ending FIRST
+        natural_winner = self.env.get_winner()
+        if natural_winner != 0:
+            # Game ended naturally (flag captured, marshal died, etc.)
+            return natural_winner
+        
         # Check for forced draw (hard constraint 1)
         if self.no_capture_counter >= self.max_no_capture_turns:
             return 0  # Draw due to no captures
@@ -192,7 +198,7 @@ class JunqiWrapper:
         if self.turn_count >= self.max_turns:
             return 0  # Draw due to max turns exceeded
         
-        # Normal game ending
+        # Game not finished
         return self.env.get_winner()
     
     def get_current_player(self) -> int:

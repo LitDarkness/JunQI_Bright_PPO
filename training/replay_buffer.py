@@ -155,10 +155,13 @@ class GameData:
             self.states, self.action_probs_list, self.players
         ):
             # Adjust value based on player perspective
-            if player == 1:  # RED
-                value = float(winner)
-            else:  # BLACK
-                value = float(-winner)
+            # Draw penalty of -0.2 encourages active play instead of passive defense
+            if winner == player:
+                value = 1.0  # Victory
+            elif winner == 0:
+                value = -0.2  # Draw penalty (was 0.0, encourages aggression)
+            else:
+                value = -1.0  # Defeat
             
             transitions.append(Transition(
                 state=state,

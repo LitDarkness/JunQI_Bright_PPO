@@ -1,0 +1,153 @@
+{
+  "stats": {
+    "total_games": 20,
+    "model1_wins": 5,
+    "model2_wins": 0,
+    "draws": 15,
+    "model1_win_rate": 0.25,
+    "model2_win_rate": 0.0,
+    "draw_rate": 0.75,
+    "avg_turns": 101.15,
+    "model1_info": {
+      "epoch": 5189,
+      "iteration": 19,
+      "best_win_rate": 0.0,
+      "path": "checkpoints/LTY.pth"
+    },
+    "model2_info": {
+      "epoch": 1357,
+      "iteration": 7,
+      "best_win_rate": 0.0,
+      "path": "checkpoints/final_model.pth"
+    },
+    "model1_wins_as_first": 5,
+    "model1_wins_as_second": 0,
+    "model2_wins_as_first": 0,
+    "model2_wins_as_second": 0,
+    "winner": "Model 1 (slight edge)"
+  },
+  "game_history": [
+    {
+      "game": 1,
+      "result": 0,
+      "turns": 118,
+      "model1_first": true
+    },
+    {
+      "game": 2,
+      "result": 0,
+      "turns": 60,
+      "model1_first": false
+    },
+    {
+      "game": 3,
+      "result": 1,
+      "turns": 155,
+      "model1_first": true
+    },
+    {
+      "game": 4,
+      "result": 0,
+      "turns": 67,
+      "model1_first": false
+    },
+    {
+      "game": 5,
+      "result": 1,
+      "turns": 155,
+      "model1_first": true
+    },
+    {
+      "game": 6,
+      "result": 0,
+      "turns": 75,
+      "model1_first": false
+    },
+    {
+      "game": 7,
+      "result": 0,
+      "turns": 103,
+      "model1_first": true
+    },
+    {
+      "game": 8,
+      "result": 0,
+      "turns": 77,
+      "model1_first": false
+    },
+    {
+      "game": 9,
+      "result": 0,
+      "turns": 129,
+      "model1_first": true
+    },
+    {
+      "game": 10,
+      "result": 0,
+      "turns": 54,
+      "model1_first": false
+    },
+    {
+      "game": 11,
+      "result": 1,
+      "turns": 143,
+      "model1_first": true
+    },
+    {
+      "game": 12,
+      "result": 0,
+      "turns": 81,
+      "model1_first": false
+    },
+    {
+      "game": 13,
+      "result": 0,
+      "turns": 145,
+      "model1_first": true
+    },
+    {
+      "game": 14,
+      "result": 0,
+      "turns": 69,
+      "model1_first": false
+    },
+    {
+      "game": 15,
+      "result": 1,
+      "turns": 137,
+      "model1_first": true
+    },
+    {
+      "game": 16,
+      "result": 0,
+      "turns": 89,
+      "model1_first": false
+    },
+    {
+      "game": 17,
+      "result": 0,
+      "turns": 97,
+      "model1_first": true
+    },
+    {
+      "game": 18,
+      "result": 0,
+      "turns": 71,
+      "model1_first": false
+    },
+    {
+      "game": 19,
+      "result": 1,
+      "turns": 123,
+      "model1_first": true
+    },
+    {
+      "game": 20,
+      "result": 0,
+      "turns": 75,
+      "model1_first": false
+    }
+  ],
+  "model1_path": "checkpoints/LTY.pth",
+  "model2_path": "checkpoints/final_model.pth"
+}

@@ -10,6 +10,7 @@
 - 自对弈数据生成
 - 梯度累积和混合精度训练
 - 自动评估和模型保存
+- **Arena对战系统** - 比较两个checkpoint的强度
 
 ## 项目结构
 
@@ -31,16 +32,21 @@ Bright_JunQi/
 │   ├── replay_buffer.py    # 经验回放缓冲区
 │   ├── self_play.py        # 自对弈系统
 │   ├── trainer.py          # 训练器
-│   └── evaluator.py        # 评估器
+│   ├── evaluator.py        # 评估器
+│   └── arena.py            # Arena对战系统
 ├── utils/                  # 工具模块
 │   ├── __init__.py
 │   ├── config.py           # 配置文件
 │   └── logger.py           # 日志工具
 ├── checkpoints/            # 模型检查点目录
 ├── logs/                   # 日志目录
+├── arena_results/          # Arena对战结果目录
 ├── train.py                # 主训练脚本
 ├── eval.py                 # 评估脚本
+├── arena.py                # Arena对战脚本
+├── test_arena.py           # Arena测试脚本
 ├── quick_run.py            # 快速验证脚本
+├── ARENA_GUIDE.md          # Arena使用指南
 └── requirements.txt        # 依赖包
 ```
 
@@ -90,6 +96,38 @@ python train.py
 
 ```bash
 python eval.py --checkpoint checkpoints/best_model.pth --num_games 100
+```
+
+### 4. Arena对战 - 比较两个Checkpoint
+
+使用Arena功能比较两个checkpoint的实力：
+
+```bash
+# 基本用法：比较两个checkpoint
+python arena.py --model1 checkpoints/best_model.pth --model2 checkpoints/latest_model.pth
+
+# 运行更多对局以获得更好的统计显著性
+python arena.py --model1 checkpoints/best_model.pth --model2 checkpoints/latest_model.pth --games 50
+
+# 在CPU上运行
+python arena.py --model1 model1.pth --model2 model2.pth --device cpu
+```
+
+详细的Arena使用说明请参考 [ARENA_GUIDE.md](ARENA_GUIDE.md)。
+
+#### Arena功能特性
+
+- **自动加载模型**：从checkpoint文件自动加载两个模型
+- **公平对战**：两个模型轮流执红先行，确保公平性
+- **详细统计**：记录胜、负、平局以及平均回合数
+- **结果保存**：将对战结果保存为JSON文件便于分析
+- **灵活配置**：支持自定义游戏数量、设备等参数
+
+#### 测试Arena功能
+
+```bash
+# 运行Arena测试脚本
+python test_arena.py
 ```
 
 ## 配置说明
@@ -211,6 +249,7 @@ tail -f logs/junqi_training_*.log
 - `SRS.md`: 需求规格说明书
 - `API_使用文档.md`: API使用文档
 - `代码架构文档.md`: 代码架构说明
+- `ARENA_GUIDE.md`: Arena功能使用指南
 
 ## 许可证
 

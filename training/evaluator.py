@@ -152,7 +152,7 @@ class Evaluator:
         # Get result from model's perspective
         winner = env.get_winner()
         if winner == 0:
-            result = 0  # Draw
+            result = -0.2  # Draw penalty (both players get -0.2)
         else:
             # Result from model's perspective
             if model_player == 1:

@@ -124,15 +124,18 @@ class MCTSEngine:
                 path.append(node)
             
             # Check if game over
-            if env.is_game_over():
+            is_game_end = env.is_game_over()
+            winner = 0
+            
+            if is_game_end:
                 # Use game result as value
                 winner = env.get_winner()
                 if winner == original_player:
-                    value = 1.0
+                    value = 1.0  # Victory
                 elif winner == 0:
-                    value = 0.0
+                    value = -0.2  # Draw penalty (was 0.0, encourages aggression)
                 else:
-                    value = -1.0
+                    value = -1.0  # Defeat
             else:
                 # Expansion and evaluation
                 legal_mask = env.get_legal_action_mask(current_player)
@@ -144,14 +147,19 @@ class MCTSEngine:
                 node.expand(action_probs)
             
             # Backpropagation
-            # Negate value for opponent
+            # For wins/losses: negate value for opponent (zero-sum game)
+            # For draws: do NOT negate (both players get -0.2 penalty)
+            is_draw = (is_game_end and winner == 0)
             for i, node in enumerate(path):
                 if i % 2 == 0:
                     # Same perspective as original player
                     node.update(value)
                 else:
-                    # Opponent perspective
-                    node.update(-value)
+                    # Opponent perspective: negate only for non-draws
+                    if is_draw:
+                        node.update(value)  # Draw: both get -0.2
+                    else:
+                        node.update(-value)  # Win/loss: zero-sum
         finally:
             # Always restore original state (still virtual mode)
             env.load_board_state(original_state, original_player)

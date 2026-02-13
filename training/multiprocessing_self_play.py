@@ -119,13 +119,36 @@ def play_single_game(game_idx: int,
         
         # Get winner
         winner = env.get_winner()
-        if winner == 0:
-            winner = 0
         
-        # Compute values for transitions (z = 1 if current player won, -1 if lost, 0 if draw)
+        # Debug: Log game ending type
+        game_end_type = "unknown"
+        if winner == 1:
+            game_end_type = "RED_WIN"
+        elif winner == -1:
+            game_end_type = "BLACK_WIN"
+        else:
+            # Check which type of draw
+            if env.no_capture_counter >= 35:
+                game_end_type = "FORCED_DRAW_NO_CAPTURE"
+            elif env.turn_count >= 200:
+                game_end_type = "FORCED_DRAW_MAX_TURNS"
+            else:
+                game_end_type = "NATURAL_DRAW"
+        
+        print(f"  [GAME {game_idx}] {game_end_type} | "
+              f"Winner: {winner} | Turns: {turn_count} | "
+              f"No-capture: {env.no_capture_counter} | Red moves: {red_moves} | Black moves: {black_moves}")
+        
+        # Compute values for transitions (z = 1 if current player won, -1 if lost, -0.2 if draw)
+        # Draw penalty of -0.2 encourages active play instead of passive defense
         transition_list = []
         for trans in transitions:
-            value = 1.0 if (winner == trans['player']) else (-1.0 if winner != 0 else 0.0)
+            if winner == trans['player']:
+                value = 1.0  # Victory
+            elif winner == 0:
+                value = -0.2  # Draw penalty (was 0.0, encourages aggression)
+            else:
+                value = -1.0  # Defeat
             transition_list.append(Transition(
                 state=trans['state'],
                 action_probs=trans['action_probs'],
