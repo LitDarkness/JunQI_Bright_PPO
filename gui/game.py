@@ -6,6 +6,8 @@ Handles game logic, history management, and JunqiEnv integration.
 from typing import List, Tuple, Optional, Dict
 import sys
 sys.path.insert(0, '.')
+
+from env.junqi_wrapper import JunqiWrapper
 import JunqiEnv
 from JunqiEnv.junqi import PlayerId, CombatResult
 
@@ -90,7 +92,9 @@ class GameEngine:
         Args:
             use_perfect_info: Whether to use perfect information (all pieces visible)
         """
-        self.env = JunqiEnv.JunqiEnvironment()
+        # CRITICAL FIX: Use JunqiWrapper instead of raw C++ environment
+        # This ensures proper game over detection and draw conditions
+        self.env = JunqiWrapper(use_perfect_info=use_perfect_info)
         self.use_perfect_info = use_perfect_info
         
         # Game state
@@ -110,8 +114,8 @@ class GameEngine:
     
     def reset(self) -> None:
         """Reset game with random setup."""
-        self.env.reset_random()
-        self.current_player = self.env.get_current_player()
+        state, player = self.env.reset()
+        self.current_player = player
         self.turn_count = self.env.get_turn_count()
         self.game_over = self.env.is_game_over()
         self.winner = self.env.get_winner()
@@ -119,8 +123,8 @@ class GameEngine:
         self.history.clear()
         
         # Save initial state
-        state = self.get_state()
-        self.history.save_state(state, self.current_player)
+        board_state = self.get_state()
+        self.history.save_state(board_state, self.current_player)
     
     def get_state(self) -> List[int]:
         """
@@ -196,19 +200,19 @@ class GameEngine:
         if not self.is_valid_move(from_pos, to_pos):
             return False
         
-        # Execute move
-        result = self.env.step(from_pos, to_pos)
+        # Execute move (JunqiWrapper returns (state, current_player, result, done))
+        state, player, result, done = self.env.step(from_pos, to_pos)
         
         # Update state
-        self.current_player = self.env.get_current_player()
+        self.current_player = player
         self.turn_count = self.env.get_turn_count()
-        self.game_over = self.env.is_game_over()
+        self.game_over = done or self.env.is_game_over()
         self.winner = self.env.get_winner()
         self.selected_pos = None
         
         # Save to history
-        state = self.get_state()
-        self.history.save_state(state, self.current_player)
+        board_state = self.get_state()
+        self.history.save_state(board_state, self.current_player)
         
         return True
     
@@ -325,16 +329,9 @@ class GameEngine:
         Returns:
             Dict with move info or None
         """
-        last_move = self.env.get_last_move()
-        if last_move.from_pos == -1:
-            return None
-        
-        return {
-            'from_pos': last_move.from_pos,
-            'to_pos': last_move.to_pos,
-            'player': last_move.player_id,
-            'result': last_move.result
-        }
+        # JunqiWrapper doesn't have get_last_move, so we need to track it ourselves
+        # For now, return None (not used in current implementation)
+        return None
     
     def get_game_info(self) -> Dict:
         """

@@ -230,6 +230,10 @@ class JunqiWrapper:
         """Get current board state."""
         return self.env.get_perfect_state()
     
+    def get_perfect_state(self) -> List[int]:
+        """Get perfect state (all pieces visible)."""
+        return self.env.get_perfect_state()
+    
     def get_piece_at(self, pos: int):
         """Get piece information at position."""
         return self.env.get_piece_at(pos)

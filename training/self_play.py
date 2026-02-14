@@ -45,9 +45,10 @@ class SelfPlayWorker:
         Play a complete self-play game.
         
         Returns:
-            List of transitions from the game
+            List of transitions from game
         """
-        # Reset environment
+        # Rebuild environment for each game to avoid C++ state accumulation
+        self.env = JunqiWrapper(use_perfect_info=True)
         state, current_player = self.env.reset()
         
         # Initialize game data
@@ -126,7 +127,8 @@ class SelfPlayWorker:
         Returns:
             Dictionary with game statistics
         """
-        # Reset environment
+        # Rebuild environment for each game to avoid C++ state accumulation
+        self.env = JunqiWrapper(use_perfect_info=True)
         state, current_player = self.env.reset()
         
         game_data = GameData()

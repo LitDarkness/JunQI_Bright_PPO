@@ -51,8 +51,8 @@ class Trainer:
         # Setup learning rate scheduler
         self.scheduler = optim.lr_scheduler.MultiStepLR(
             self.optimizer,
-            milestones=[100, 200, 300],
-            gamma=0.1
+            milestones=[100000, 300000, 900000],
+            gamma=0.7
         )
         
         # Mixed precision training

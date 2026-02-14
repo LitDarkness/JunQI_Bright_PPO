@@ -21,7 +21,7 @@ class TrainingConfig:
     # ==================== Training Configuration ====================
     BATCH_SIZE: int = 64            # Actual batch size
     GRADIENT_ACCUMULATION_STEPS: int = 8  # Effective batch = 64 * 8 = 512
-    LEARNING_RATE: float = 2e-4
+    LEARNING_RATE: float = 2e-3
     WEIGHT_DECAY: float = 1e-4
     MOMENTUM: float = 0.9
     NUM_EPOCHS: int = 200           # Validation iterations
@@ -45,7 +45,7 @@ class TrainingConfig:
     # ==================== Memory Optimization ====================
     USE_MIXED_PRECISION: bool = True  # Use FP16 training
     USE_GRADIENT_CHECKPOINTING: bool = True  # Trade compute for memory
-    MAX_REPLAY_SIZE: int = 100000   # Maximum samples in replay buffer
+    MAX_REPLAY_SIZE: int = 200000   # Maximum samples in replay buffer
     
     # ==================== Paths ====================
     CHECKPOINT_DIR: str = "checkpoints"
@@ -56,7 +56,7 @@ class TrainingConfig:
     
     # ==================== Logging ====================
     LOG_INTERVAL: int = 10          # Log every N steps
-    SAVE_INTERVAL: int = 1         # Save checkpoint every N iterations
+    SAVE_INTERVAL: int = 5         # Save checkpoint every N iterations
     TENSORBOARD: bool = True        # Use TensorBoard
     
     # ==================== Device ====================
